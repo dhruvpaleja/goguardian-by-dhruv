@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* GoGuardian tokens, read from goguardian.com (computed styles + logo, 8 Dec 2026) */
+@theme {
+  --color-navy: #0c2450;
+  --color-royal: #1a4593;
+  --color-ink: #152534;
+  --color-sky: #4bbfff;
+  --color-periwinkle: #6997e9;
+  --color-cta: #2d63d8;
+  --color-slate: #4a5868;
+  --color-mist: #f3f6fb;
+  --color-line: #e2e8f1;
+  --font-sans: "Figtree", "TT Commons Pro", Arial, sans-serif;
+  --font-accent: "Instrument Serif", "Times New Roman", serif;
+}
+
+html { -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; }
+
+.display { font-weight: 800; letter-spacing: -0.05em; line-height: 0.98; }
+.h2 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.03; }
+.accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.tabnum { font-variant-numeric: tabular-nums; }
+.hero-bg { background: linear-gradient(233deg, #1a4593 14%, #0c2450 78%); }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 30s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
